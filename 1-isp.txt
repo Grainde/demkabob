@@ -1,10 +1,7 @@
 hostnamectl set-hostname isp
 
-mcedit /etc/sysconfig/network
-# vvvvvvvvvv В MCEDIT (вписываем в файл) vvvvvvvvvv
-HOSTNAME=isp
-# если строка HOSTNAME= уже есть - исправить, если нет - добавить
-# ^^^^^^^^^^ КОНЕЦ MCEDIT: F2 сохранить, F10 выйти ^^^^^^^^^^
+# можно прописать для уверенности, хотя hostnamectl set-hostname и так меняет этот файл
+echo "isp" > /etc/hostname
 
 timedatectl set-timezone Europe/Moscow
 exec bash (применить изменение имени)
